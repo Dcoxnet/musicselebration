@@ -50,16 +50,23 @@ export function RsvpForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const isSubmittingRef = useRef(false);
   const toastTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingHintTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [submissionState, setSubmissionState] =
     useState<SubmissionState>("idle");
   const [message, setMessage] = useState("");
   const [phoneValue, setPhoneValue] = useState("+7");
   const [showSuccessToast, setShowSuccessToast] = useState(false);
+  const [pendingLabel, setPendingLabel] = useState("Sending...");
+  const [pendingHint, setPendingHint] = useState("");
 
   useEffect(() => {
     return () => {
       if (toastTimeoutRef.current) {
         clearTimeout(toastTimeoutRef.current);
+      }
+
+      if (pendingHintTimeoutRef.current) {
+        clearTimeout(pendingHintTimeoutRef.current);
       }
     };
   }, []);
@@ -75,6 +82,17 @@ export function RsvpForm() {
     setSubmissionState("submitting");
     setMessage("");
     setShowSuccessToast(false);
+    setPendingLabel("Sending...");
+    setPendingHint("Please wait while we save your RSVP.");
+
+    if (pendingHintTimeoutRef.current) {
+      clearTimeout(pendingHintTimeoutRef.current);
+    }
+
+    pendingHintTimeoutRef.current = setTimeout(() => {
+      setPendingLabel("Almost done...");
+      setPendingHint("Please stay with us for a moment.");
+    }, 1600);
 
     const formData = new FormData(event.currentTarget);
 
@@ -115,6 +133,10 @@ export function RsvpForm() {
           : "Could not send RSVP. Please try again.",
       );
     } finally {
+      if (pendingHintTimeoutRef.current) {
+        clearTimeout(pendingHintTimeoutRef.current);
+      }
+      setPendingHint("");
       isSubmittingRef.current = false;
     }
   }
@@ -196,11 +218,19 @@ export function RsvpForm() {
           >
             <span>
               {submissionState === "submitting"
-                ? "Sending..."
+                ? pendingLabel
                 : "Confirm attendance"}
             </span>
           </button>
         </div>
+
+        <p
+          className={`min-h-5 text-center text-xs tracking-[0.08em] text-stone-500 transition-opacity ${
+            submissionState === "submitting" ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          {submissionState === "submitting" ? pendingHint : " "}
+        </p>
 
         <p
           className={`min-h-5 text-center text-sm text-rose-600 transition-opacity ${
