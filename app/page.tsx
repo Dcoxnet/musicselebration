@@ -21,7 +21,7 @@ export default function Home() {
               src="/bgstring.png"
               alt=""
               priority
-              className="h-auto w-full -translate-y-[61%] scale-y-[-1] opacity-95"
+              className="h-auto w-full -translate-y-[69%] scale-y-[-1] opacity-95"
               width={2328}
               height={1824}
             />
