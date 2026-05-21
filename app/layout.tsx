@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Cormorant_Garamond, EB_Garamond } from "next/font/google";
 import "./globals.css";
 
 const displayFont = Cormorant_Garamond({
@@ -8,15 +8,15 @@ const displayFont = Cormorant_Garamond({
   weight: ["400", "500", "600", "700"],
 });
 
-const bodyFont = Manrope({
-  variable: "--font-manrope",
+const bodyFont = EB_Garamond({
+  variable: "--font-eb-garamond",
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
   title: "ALMAZ IRISHEV 5.0",
-  description: "Invitation for an evening of music and celebration on 18 July at Koktobe Hall.",
+  description: "Приглашение на музыкальный вечер 18 июля в Koktobe Hall.",
 };
 
 export default function RootLayout({

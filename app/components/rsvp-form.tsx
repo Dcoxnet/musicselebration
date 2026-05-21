@@ -56,7 +56,7 @@ export function RsvpForm() {
   const [message, setMessage] = useState("");
   const [phoneValue, setPhoneValue] = useState("+7");
   const [showSuccessToast, setShowSuccessToast] = useState(false);
-  const [pendingLabel, setPendingLabel] = useState("Sending...");
+  const [pendingLabel, setPendingLabel] = useState("Отправляем...");
   const [pendingHint, setPendingHint] = useState("");
 
   useEffect(() => {
@@ -82,16 +82,16 @@ export function RsvpForm() {
     setSubmissionState("submitting");
     setMessage("");
     setShowSuccessToast(false);
-    setPendingLabel("Sending...");
-    setPendingHint("Please wait while we save your RSVP.");
+    setPendingLabel("Отправляем...");
+    setPendingHint("Пожалуйста, подождите...");
 
     if (pendingHintTimeoutRef.current) {
       clearTimeout(pendingHintTimeoutRef.current);
     }
 
     pendingHintTimeoutRef.current = setTimeout(() => {
-      setPendingLabel("Almost done...");
-      setPendingHint("Please stay with us for a moment.");
+      setPendingLabel("Почти готово...");
+      setPendingHint("Ещё один момент...");
     }, 1600);
 
     const formData = new FormData(event.currentTarget);
@@ -115,7 +115,7 @@ export function RsvpForm() {
       }
 
       setSubmissionState("success");
-      setMessage(data.message ?? "Your RSVP has been recorded.");
+      setMessage(data.message ?? "Ваша заявка успешно отправлена.");
       setShowSuccessToast(true);
       if (toastTimeoutRef.current) {
         clearTimeout(toastTimeoutRef.current);
@@ -130,7 +130,7 @@ export function RsvpForm() {
       setMessage(
         error instanceof Error
           ? error.message
-          : "Could not send RSVP. Please try again.",
+          : "Не удалось отправить заявку. Попробуйте ещё раз.",
       );
     } finally {
       if (pendingHintTimeoutRef.current) {
@@ -149,8 +149,7 @@ export function RsvpForm() {
               <div className="invitation-toast invitation-toast--success" role="status">
                 <span className="invitation-toast__mark">✓</span>
                 <span>
-                  {message ||
-                    "Thank you. Your RSVP has been added to the guest list."}
+                  {message || "Ваша заявка успешно отправлена."}
                 </span>
               </div>
             </div>,
@@ -164,31 +163,28 @@ export function RsvpForm() {
         className="invitation-panel invitation-panel--soft relative flex flex-col gap-4"
       >
         <div className="space-y-1 text-center">
-          <p className="tracking-[0.35em] text-[0.72rem] uppercase text-stone-500">
+          <p className="invitation-overline text-[0.74rem]">
             R.S.V.P.
           </p>
-          <h2 className="font-display text-3xl text-stone-900">
-            Confirm your attendance
-          </h2>
-          <p className="mx-auto max-w-sm text-sm leading-6 text-stone-600">
-            Please confirm by 15 May. We will save your details into the guest
-            list.
+          <p className="mx-auto max-w-sm text-[1.25rem] leading-7 text-[rgba(30,27,24,0.72)]">
+            Пожалуйста, оставьте свои данные, чтобы мы внесли вас в список
+            гостей.
           </p>
         </div>
 
-        <label className="flex flex-col gap-2 text-sm text-stone-700">
-          <span>Full name</span>
+        <label className="flex flex-col gap-2 text-[1.08rem] text-[rgba(30,27,24,0.82)]">
+          <span className="tracking-[0.03em]">ФИО</span>
           <input
             required
             name="name"
             type="text"
-            placeholder="Your name"
+            placeholder="Ваше имя"
             className="invitation-input"
           />
         </label>
 
-        <label className="flex flex-col gap-2 text-sm text-stone-700">
-          <span>Phone number</span>
+        <label className="flex flex-col gap-2 text-[1.08rem] text-[rgba(30,27,24,0.82)]">
+          <span className="tracking-[0.03em]">Номер телефона</span>
           <input
             required
             name="phone"
@@ -219,13 +215,13 @@ export function RsvpForm() {
             <span>
               {submissionState === "submitting"
                 ? pendingLabel
-                : "Confirm attendance"}
+                : "Подтвердить"}
             </span>
           </button>
         </div>
 
         <p
-          className={`min-h-5 text-center text-xs tracking-[0.08em] text-stone-500 transition-opacity ${
+          className={`min-h-5 text-center text-[0.82rem] tracking-[0.08em] text-[rgba(30,27,24,0.55)] transition-opacity ${
             submissionState === "submitting" ? "opacity-100" : "opacity-0"
           }`}
         >
@@ -233,7 +229,7 @@ export function RsvpForm() {
         </p>
 
         <p
-          className={`min-h-5 text-center text-sm text-rose-600 transition-opacity ${
+          className={`min-h-5 text-center text-[0.95rem] text-[#9a4b42] transition-opacity ${
             submissionState === "error" ? "opacity-100" : "opacity-0"
           }`}
         >
